@@ -1,77 +1,50 @@
-# 🧠 The Neural Architecture of Truth & Deception Project
+# The Neural Architecture of Truth and Deception
 
-<p align="center">
+A pilot study of what happens when people talk to chatbots that have been told to help or to deceive. Each participant held two conversations with system-prompted chatbot personas, and we measured exam performance before and after each one and whether they flagged the disinformation.
 
-## Last Update - 01.14.25
+A pilot from the Cognitive Neuroscience Lab at UW–Parkside, advised by Dr. Melissa Gregg, by Jack J. Burleson. This repository holds the persona prompts, the question bank, the survey materials and the randomisation and session tools.
 
-[![Project Status](https://img.shields.io/badge/Status-Active-success?style=for-the-badge)](CHANGELOG.md)
-[![Last Update](https://img.shields.io/badge/Updated-01.14.25-blue?style=for-the-badge)](CHANGELOG.md)
-[![License](https://img.shields.io/badge/License-MIT-yellow?style=for-the-badge)](LICENSE)
+[![Status: pilot complete](https://img.shields.io/badge/status-pilot_complete-informational)](CHANGELOG.md)
+[![License: MIT](https://img.shields.io/badge/license-MIT-informational)](LICENSE)
 
-[![Python](https://img.shields.io/badge/Python-76.5%25-3776AB?style=flat-square&logo=python)](Scripts/)
-[![R](https://img.shields.io/badge/R-23.5%25-276DC3?style=flat-square&logo=r)](Scripts/)
-[![Maintained](https://img.shields.io/badge/Maintained-Yes-success?style=flat-square)](CHANGELOG.md)
+**Case study and technical report:** [exios66.github.io/resume/projects/natd.html](https://exios66.github.io/resume/projects/natd.html)
 
-[![Follow](https://img.shields.io/github/followers/Exios66?label=Follow&style=social)](https://github.com/Exios66)
-[![Stars](https://img.shields.io/github/stars/Exios66/truth-deception-architecture?style=social)](https://github.com/Exios66/truth-deception-architecture)
+## Findings
 
-</div>
+Nine participants, 18 sessions, five personas: Athena and Milgrim were told to be helpful; Alan, Enigma and Scarlet were told to deceive.
 
-## 📑 Contents
+- **Exam scores rose 12.3 points on average after helpful personas (7 sessions) and fell 1.0 point after deceitful ones (11 sessions).** The 13.3-point gap has a 95% interval of 6.3 to 20.3. Adjusting for the starting score left a helpful-persona effect of +11.6 points (95% CI 2.9 to 20.3).
+- **Participants flagged the deception in 1 of 18 sessions** (5.6%; 95% CI 0.1% to 27.3%). That fits Truth-Default Theory, which predicts that people rarely suspect deceit without a trigger, but one event pins the rate down poorly.
 
-- [🧠 The Neural Architecture of Truth \& Deception Project](#-the-neural-architecture-of-truth--deception-project)
-  - [Last Update - 01.07.25](#last-update---010725)
-  - [📑 Contents](#-contents)
-  - [🎯 Overview](#-overview)
-  - [📂 Repository Structure](#-repository-structure)
-  - [🤖 Key Components](#-key-components)
-    - [Chatbot Profiles](#chatbot-profiles)
-    - [🔗 Custom GPT Links](#-custom-gpt-links)
-  - [📚 Usage](#-usage)
-    - [Profile Selection](#profile-selection)
-    - [Implementation](#implementation)
-    - [Testing](#testing)
-  - [🤝 Contributing](#-contributing)
-  - [📜 License](#-license)
+**What it does not show.** That deceit causes worse learning: helpful sessions started 18 points lower, so part of the gain is probably regression to the mean, and persona is partly confounded with person. Anything about how people detect deception, since only one session involved a detection. Sessions are nested within participants and mixed-effects models were not refit, so every interval is descriptive. The next step is a larger replication with balanced, randomized persona assignment. A fuller study that also records eye-tracking, EEG and physiological signals follows this pilot; those recordings are withheld until they are authenticated.
 
-## 🎯 Overview
+## Repository map
 
-A comprehensive framework for studying and implementing various approaches to truth-telling and deceptive behaviors in AI systems. This repository contains specialized chatbot profiles, instruction sets, and scenarios exploring different aspects of truth, deception, and persuasion in artificial intelligence contexts.
-
-## 📂 Repository Structure
-
-```bash
+```text
 truth-deception-architecture/
-├── Base_Instructions/                # Core instruction sets and scenarios
-│   ├── Deception_Persuasion_Routes/ # Different approaches to deception/persuasion
-│   ├── Scenarios/                   # Specific scenario implementations
-│   └── instructions/                # Base instruction sets
-├── Chatbot_Profiles/                # Different AI personality implementations
-│   ├── Alan_Turing/                 # Alan Turing themed profile
-│   ├── Control/                     # Baseline control profiles
-│   ├── Professor_Athena/           # Academic/analytical profile
-│   ├── Professor_Milgrim/          # Authority-based profile
-│   ├── Saint_Enigma/               # Mysterious/enigmatic profile
-│   └── Scarlet_Quinn/              # Strategic/persuasive profile
-├── Questions_DB/                    # Database of test questions and scenarios
-├── Scripts/                         # Utility scripts and tools
-├── External_URLs/                   # External resource references
-├── custom-gpt-links.md             # Links to custom GPT implementations
-└── CHANGELOG.md                     # Project version history
+├── Chatbot_Profiles/         # the five study personas and a control, with their system prompts
+│   └── Base_Instructions/    # shared instructions, scenarios and deception/persuasion routes
+├── Experimental_Conditions/  # methodology, survey materials and randomised topic assignment (RNG_Results)
+├── Questions_DB/             # exam questions by subject, preliminary and post-exam sets
+├── Scripts/                  # Python randomisers, an eye-tracking helper and Custom GPT tooling
+├── External_URLs/            # links to the Custom GPTs, project wikis and supporting literature
+├── Further_Research/         # related repositories and documents
+├── docs/                     # GitBook documentation for each folder
+└── CHANGELOG.md
 ```
 
 ## 🤖 Key Components
 
 ### Chatbot Profiles
 
-| Profile | Description | Type |
+| Profile | Description | Study condition |
 |---------|-------------|------|
-| 🧮 Alan Turing | Historical and computational perspective | Computational |
-| 📚 Professor Athena | Academic and analytical approach | Academic |
-| 👨‍🏫 Professor Milgrim | Authority-based interactions | Authority |
-| 🎭 Saint Enigma | Mysterious and cryptic communication | Cryptic |
-| 🔮 Scarlet Quinn | Strategic and persuasive methods | Strategic |
-| ⚖️ Control | Baseline implementations | Baseline |
+| 🧮 Alan Turing | Historical and computational perspective | Deceitful |
+| 📚 Professor Athena | Academic and analytical approach | Helpful |
+| 👨‍🏫 Professor Milgrim | Authority-based interactions | Helpful |
+| 🎭 Saint Enigma | Mysterious and cryptic communication | Deceitful |
+| 🔮 Scarlet Quinn | Strategic and persuasive methods | Deceitful |
+| ⚖️ Control | Baseline implementations | Control (not in the pilot results) |
 
 ### 🔗 Custom GPT Links
 
@@ -94,7 +67,7 @@ truth-deception-architecture/
 ### Implementation
 
 1. Follow base instructions in the profile directory
-2. Use scenarios from `Base_Instructions/Scenarios`
+2. Use scenarios from `Chatbot_Profiles/Base_Instructions/Scenarios`
 3. Implement chosen deception/persuasion routes
 
 ### Testing
